@@ -90,12 +90,12 @@ let package = Package(
     usd("usd_vdf"),
     usd("usd_vt"),
     usd("usd_work"),
-    .package(url: "https://github.com/wabiverse/MetaMaterialX.git", from: "1.39.6"),
-    .package(url: "https://github.com/wabiverse/MetaOneTBB.git", from: "2.0.0"),
-    .package(url: "https://github.com/wabiverse/MetaOpenColorIO.git", from: "1.0.0"),
-    .package(url: "https://github.com/wabiverse/MetaOpenSubdiv.git", from: "2.0.1"),
+    .package(url: "https://github.com/wabiverse/MetaMaterialX.git", from: "1.39.7"),
+    .package(url: "https://github.com/wabiverse/MetaOneTBB.git", from: "2.0.2"),
+    .package(url: "https://github.com/wabiverse/MetaOpenColorIO.git", from: "1.0.1"),
+    .package(url: "https://github.com/wabiverse/MetaOpenSubdiv.git", from: "2.0.4"),
     .package(url: "https://github.com/wabiverse/MetaPtex.git", from: "1.0.0"),
-    .package(url: "https://github.com/wabiverse/MetaTBB.git", from: "1.1.0"),
+    .package(url: "https://github.com/wabiverse/MetaTBB.git", from: "1.1.1"),
     .package(url: "https://github.com/wabiverse/MetaversePythonFramework.git", from: "3.11.9"),
   ],
   targets: [
@@ -173,6 +173,7 @@ let package = Package(
         .define("_ALLOW_KEYWORD_MACROS", to: "1", .when(platforms: [.windows])),
         .define("static_assert(_conditional, ...)", to: "", .when(platforms: [.windows])),
         .define("NOMINMAX", .when(platforms: [.windows])),
+        .define("WIN32_LEAN_AND_MEAN", .when(platforms: [.windows])),
       ]
     ),
   ],
@@ -185,7 +186,7 @@ func usd(_ name: String) -> Package.Dependency
   if let root = ProcessInfo.processInfo.environment["SWIFTUSD_PACKAGES"] {
     return .package(path: "\(root)/\(name)")
   }
-  return .package(url: "https://github.com/wabiverse/\(name).git", exact: "26.11.5")
+  return .package(url: "https://github.com/wabiverse/\(name).git", exact: "26.11.6")
 }
 
 enum Arch
