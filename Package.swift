@@ -90,7 +90,7 @@ let package = Package(
     usd("usd_vdf"),
     usd("usd_vt"),
     usd("usd_work"),
-    .package(url: "https://github.com/wabiverse/MetaMaterialX.git", from: "1.39.8"),
+    .package(url: "https://github.com/wabiverse/MetaMaterialX.git", from: "1.39.9"),
     .package(url: "https://github.com/wabiverse/MetaOneTBB.git", from: "2.0.5"),
     .package(url: "https://github.com/wabiverse/MetaOpenColorIO.git", from: "1.0.1"),
     .package(url: "https://github.com/wabiverse/MetaOpenSubdiv.git", from: "2.0.6"),
@@ -186,7 +186,7 @@ func usd(_ name: String) -> Package.Dependency
   if let root = ProcessInfo.processInfo.environment["SWIFTUSD_PACKAGES"] {
     return .package(path: "\(root)/\(name)")
   }
-  return .package(url: "https://github.com/wabiverse/\(name).git", exact: "26.11.9")
+  return .package(url: "https://github.com/wabiverse/\(name).git", exact: "26.11.10")
 }
 
 enum Arch
